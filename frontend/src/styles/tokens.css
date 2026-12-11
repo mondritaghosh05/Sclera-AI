@@ -1,0 +1,66 @@
+:root {
+  /* Background & surfaces */
+  --bg-deep: #070510;
+  --bg-radial-center: #190e36;
+  --bg-radial-mid: #0d081d;
+  --grid-line: rgba(168, 148, 255, 0.075);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(18, 14, 34, 0.56);
+  --glass-bg-hover: rgba(28, 22, 52, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-strong: rgba(167, 139, 250, 0.36);
+  --glass-shadow: 0 18px 48px rgba(4, 2, 16, 0.55);
+  --glass-blur: 18px;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --text-primary: #f5f3ff;
+  --text-secondary: rgba(226, 220, 255, 0.72);
+  --text-muted: rgba(203, 195, 240, 0.48);
+
+  /* Accents */
+  --accent-blue: #3b82f6;
+  --accent-violet: #8b5cf6;
+  --accent-pink: #f472b6;
+  --accent-ice: #bae6fd;
+  --accent-silver: #e2e8f0;
+  --mode-active-gradient: linear-gradient(135deg, rgba(59, 130, 246, 0.85), rgba(139, 92, 246, 0.88));
+
+  /* Orb dimensions & motion */
+  --orb-size: clamp(188px, 24vw, 248px);
+  --orb-float-duration: 5.5s;
+  --orb-float-duration-assist: 4.1s;
+
+  /* Spacing & radii */
+  --radius-pill: 9999px;
+  --radius-panel: 20px;
+  --radius-line: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --orb-float-duration: 18s;
+    --orb-float-duration-assist: 14s;
+  }
+}

@@ -1,0 +1,258 @@
+.orb-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.orb-float-wrap {
+  position: relative;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: orb-float var(--orb-float-duration) ease-in-out infinite;
+}
+
+.orb-float-wrap.mode-assist {
+  animation-duration: var(--orb-float-duration-assist);
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.orb-halo {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(59, 130, 246, 0.28),
+    rgba(244, 114, 182, 0.22),
+    rgba(186, 230, 253, 0.25),
+    rgba(139, 92, 246, 0.3),
+    rgba(59, 130, 246, 0.28)
+  );
+  filter: blur(22px);
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity 400ms ease, filter 400ms ease;
+}
+
+.orb-float-wrap.state-listening .orb-halo {
+  animation: halo-breathe 4.8s ease-in-out infinite;
+  opacity: 0.92;
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.68;
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.96;
+    filter: blur(26px);
+  }
+}
+
+.orb-sphere {
+  --orb-speaking-brightness: 1;
+  --orb-rim-energy: 0.72;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 62% 68%,
+    #110c30 0%,
+    #1b1457 38%,
+    #252175 68%,
+    #162a68 100%
+  );
+  box-shadow:
+    inset 0 0 26px rgba(186, 230, 253, 0.22),
+    inset -18px -22px 38px rgba(10, 6, 30, 0.78),
+    0 20px 60px rgba(24, 14, 68, 0.65);
+  filter: brightness(var(--orb-speaking-brightness)) saturate(1);
+  transition: filter 200ms ease, box-shadow 280ms ease;
+}
+
+.orb-sphere:focus-visible {
+  outline: 2px solid var(--accent-ice);
+  outline-offset: 6px;
+}
+
+.orb-float-wrap.state-listening .orb-sphere {
+  filter: brightness(var(--orb-speaking-brightness)) saturate(1.26);
+}
+
+.orb-float-wrap.state-speaking .orb-sphere {
+  filter: brightness(var(--orb-speaking-brightness)) saturate(1.2);
+}
+
+.orb-float-wrap.state-thinking .orb-sphere,
+.orb-float-wrap.state-acting .orb-sphere {
+  filter: brightness(1.06) saturate(1.08);
+}
+
+.orb-streaks {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 25deg,
+      transparent 0deg,
+      rgba(244, 114, 182, 0.42) 55deg,
+      transparent 115deg,
+      rgba(226, 232, 240, 0.36) 175deg,
+      transparent 235deg,
+      rgba(186, 230, 253, 0.48) 295deg,
+      transparent 360deg
+    ),
+    radial-gradient(circle at 30% 35%, rgba(139, 92, 246, 0.45), transparent 55%);
+  filter: blur(16px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Organic Siri/ChatGPT-style liquid vocal ribbons inside the sphere */
+.orb-vocal-ribbon {
+  position: absolute;
+  inset: 8%;
+  border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.orb-vocal-ribbon-a {
+  background: radial-gradient(
+    ellipse 72% 54% at 46% 52%,
+    rgba(186, 230, 253, 0.56) 0%,
+    rgba(59, 130, 246, 0.36) 45%,
+    transparent 76%
+  );
+  filter: blur(14px);
+}
+
+.orb-vocal-ribbon-b {
+  background: radial-gradient(
+    ellipse 58% 72% at 54% 48%,
+    rgba(244, 114, 182, 0.52) 0%,
+    rgba(139, 92, 246, 0.38) 48%,
+    transparent 78%
+  );
+  filter: blur(16px);
+}
+
+/* Central luminous vocal-wave core reacting to syllable cadence */
+.orb-vocal-core {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(186, 230, 253, 0.58) 28%,
+    rgba(244, 114, 182, 0.32) 56%,
+    transparent 78%
+  );
+  filter: blur(12px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.orb-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(226, 232, 240, 0.18) 50%,
+    transparent 80%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.orb-float-wrap.state-thinking .orb-shimmer,
+.orb-float-wrap.state-acting .orb-shimmer {
+  opacity: 1;
+  animation: orb-shimmer-sweep 2.8s ease-in-out infinite;
+}
+
+@keyframes orb-shimmer-sweep {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.orb-prismatic-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(186, 230, 253, 0.7),
+    rgba(244, 114, 182, 0.4) 45%,
+    rgba(139, 92, 246, 0.55) 75%,
+    rgba(226, 232, 240, 0.5)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: var(--orb-rim-energy);
+}
+
+.orb-highlight {
+  position: absolute;
+  top: 11%;
+  left: 15%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.18) 55%,
+    transparent 100%
+  );
+  transform: rotate(-26deg);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-float-wrap.state-listening .orb-halo,
+  .orb-float-wrap.state-thinking .orb-shimmer,
+  .orb-float-wrap.state-acting .orb-shimmer {
+    animation: none;
+  }
+}
